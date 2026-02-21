@@ -5,8 +5,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+var dbPath = Path.Combine(builder.Environment.ContentRootPath, "JoelHiltonMovieCollection.sqlite");
+
 builder.Services.AddDbContext<MovieCollectionContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("MovieCollectionConnection")));
+    options.UseSqlite($"Data Source={dbPath}"));
 
 var app = builder.Build();
 
